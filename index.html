@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pain in Motion — Newsletter Card Studio</title>
+<meta name="description" content="Create your Pain in Motion monthly newsletter profile card for new members, research visitors, and current members.">
+<meta name="theme-color" content="#141E8C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Exact Pijnwijzer / VUB / Pain in Motion Brand Palette */
+  --vub-indigo: #141E8C;
+  --vub-indigo-dark: #0D1466;
+  --vub-blue: #1E3E8A;
+  --vub-soft-blue: #4D6BB3;
+  --vub-orange: #E0631E;
+  --vub-orange-dark: #C25013;
+  --vub-peach: #F7D3B5;
+  --vub-sky: #CCE6F8;
+  --vub-cream: #FDF8F0;
+
+  --bg-canvas: #EBF2FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F6F9FD;
+  --border: #D9E4F4;
+  --border-strong: #B9CBE8;
+  --text: #132257;
+  --text-muted: #546696;
+  --ok: #157347;
+  --err: #C0352B;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg-canvas);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--vub-orange); outline-offset: 2px; }
+
+/* TOPBAR */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  min-height: 58px;
+  flex: none;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #141E8C 0%, #2640B0 100%);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 15px;
+  position: relative;
+}
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--vub-orange);
+  border: 2px solid #fff;
+}
+.brand-text strong { font-size: 14.5px; font-weight: 700; display: block; line-height: 1.15; color: var(--vub-indigo); }
+.brand-text span { font-size: 11.5px; color: var(--text-muted); }
+
+.controls-center { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.pill-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 3px;
+  border-radius: 10px;
+}
+.pill-btn {
+  border: 0;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: .14s ease;
+}
+.pill-btn:hover { color: var(--text); }
+.pill-btn[aria-pressed="true"] {
+  background: var(--bg-surface);
+  color: var(--vub-indigo);
+  box-shadow: 0 1px 3px rgba(20, 30, 140, .12);
+}
+.swatch { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(20, 30, 140, .22); }
+
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.save-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); padding: 0 6px; }
+.save-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #9CA3AF; }
+.save-chip[data-state="saved"]::before { background: #10B981; }
+.save-chip[data-state="saving"]::before { background: #F59E0B; }
+.save-chip[data-state="error"]::before { background: #EF4444; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text);
+  transition: .14s ease;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+.btn-primary { background: var(--vub-indigo); border-color: var(--vub-indigo); color: #fff; }
+.btn-primary:hover { background: var(--vub-indigo-dark); border-color: var(--vub-indigo-dark); }
+.btn-accent { background: var(--vub-orange); border-color: var(--vub-orange); color: #fff; }
+.btn-accent:hover { background: var(--vub-orange-dark); border-color: var(--vub-orange-dark); }
+.btn[aria-busy="true"] { opacity: .65; cursor: wait; }
+
+/* RESPONSIVE WORKSPACE */
+.studio { flex: 1; display: grid; grid-template-columns: 470px minmax(0, 1fr); }
+@media (min-width: 1120px) {
+  body { height: 100vh; overflow: hidden; }
+  .studio { min-height: 0; }
+  .sidebar { min-height: 0; }
+  .sidebar-body { overflow-y: auto; }
+  .stage { min-height: 0; overflow: hidden; }
+}
+@media (max-width: 1119px) {
+  .studio { grid-template-columns: 1fr; }
+  .stage { order: -1; padding: 18px 18px 14px; border-bottom: 1px solid var(--border); }
+  .sidebar { border-right: 0; }
+  .sidebar-body { overflow: visible; }
+}
+
+.sidebar {
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-head { padding: 16px 22px 14px; border-bottom: 1px solid var(--border); flex: none; }
+.seg-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.seg-control {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background: var(--bg-subtle);
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.seg-control input { position: absolute; opacity: 0; pointer-events: none; }
+.seg-control label {
+  text-align: center;
+  padding: 8px 6px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: .14s ease;
+}
+.seg-control input:checked + label {
+  background: var(--bg-surface);
+  color: var(--vub-indigo);
+  box-shadow: 0 1px 3px rgba(20, 30, 140, .12);
+}
+.visitor-notice {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #FFF3E8;
+  border: 1px solid #F6CFAF;
+  color: #9A4110;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.step-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+  flex: none;
+}
+.step-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.step-tab {
+  border: 0;
+  background: transparent;
+  padding: 6px 11px;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: .13s ease;
+}
+.step-tab:hover { color: var(--vub-indigo); background: #E3EEFA; }
+.step-tab[aria-selected="true"] { background: var(--vub-indigo); color: #fff; }
+.progress-pill { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
+
+.sidebar-body { flex: 1; padding: 20px 22px 26px; }
+.step-pane[hidden] { display: none; }
+
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 540px) { .row-2 { grid-template-columns: 1fr; } }
+
+.field { margin-bottom: 15px; }
+.field > label, .field .f-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.opt { font-weight: 400; color: var(--text-muted); font-size: 12px; }
+.cnt { font-family: var(--font-mono); font-size: 11.5px; font-weight: 400; color: var(--text-muted); }
+input[type="text"], textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 13px;
+  font: inherit;
+  font-size: 14.5px;
+  color: var(--text);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: .14s ease;
+}
+textarea { min-height: 88px; resize: vertical; line-height: 1.5; }
+input[type="text"]:hover, textarea:hover { border-color: var(--border-strong); }
+input[type="text"]:focus, textarea:focus {
+  outline: none;
+  background: var(--bg-surface);
+  border-color: var(--vub-indigo);
+  box-shadow: 0 0 0 3px rgba(20, 30, 140, .10);
+}
+.field[data-invalid] input, .field[data-invalid] textarea { border-color: var(--err); background: #FFF7F6; }
+.field-err { margin: 4px 0 0; font-size: 12px; color: var(--err); }
+.field-err:empty { display: none; }
+
+.field.visitor-field {
+  padding: 12px 13px 11px;
+  border-radius: 11px;
+  background: #FFF6EE;
+  border: 1px solid #F6CFAF;
+}
+.field.visitor-field input { background: #fff; }
+
+.photo-drop {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  transition: .15s ease;
+}
+.photo-drop.dragover { border-color: var(--vub-orange); background: #FFF5EC; }
+.thumb {
+  width: 56px;
+  height: 68px;
+  border-radius: 10px;
+  background: #DDECF8 center/cover no-repeat;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--vub-indigo);
+}
+.photo-meta { flex: 1; }
+.photo-meta p { margin: 4px 0 0; font-size: 12px; color: var(--text-muted); }
+.file-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--vub-indigo);
+  cursor: pointer;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--border);
+}
+.file-trigger:hover { border-color: var(--vub-indigo); }
+#f-photo { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+.sliders {
+  margin-top: 9px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 7px;
+}
+.sliders label {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.sliders input[type="range"] { width: 100%; accent-color: var(--vub-indigo); }
+
+.sidebar-foot { flex: none; padding: 13px 22px; border-top: 1px solid var(--border); background: var(--bg-surface); }
+.step-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.status-line { font-size: 12.5px; min-height: 18px; color: var(--text-muted); }
+.status-line[data-tone="ok"] { color: var(--ok); font-weight: 600; }
+.status-line[data-tone="bad"] { color: var(--err); font-weight: 600; }
+
+/* STAGE */
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 30px 20px;
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(rgba(20, 30, 140, .10) 1px, transparent 1px);
+  background-size: 20px 20px;
+  gap: 12px;
+}
+.artboard-wrap { width: 100%; max-width: 960px; }
+@media (max-width: 1119px) { .artboard-wrap { max-width: 640px; } }
+.card-frame {
+  width: 100%;
+  aspect-ratio: 1600 / 1000;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 24px 56px rgba(20, 30, 140, .14), 0 4px 14px rgba(20, 30, 140, .06);
+  background: #FFFFFF;
+}
+.card-frame > #card { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.artboard-dock {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.dock-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.link-btn {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vub-indigo);
+  cursor: pointer;
+}
+.link-btn:hover { text-decoration: underline; }
+
+/* =========================================================
+   1600 x 1000 PAIN IN MOTION CARD — PIJNWIJZER / VUB SKY & PEACH
+   Inspired directly by the uploaded VUB / Pijnwijzer graphic:
+   - Luminous sky-blue (#CCE6F8) to warm cream (#FDF8F0) wash
+   - Warm Peach pill banner (#F7D3B5)
+   - Vibrant Orange (#E0631E) + Deep VUB Indigo (#141E8C) + Soft Blue (#4D6BB3)
+   - Thin-stroke orange outline icons & friendly geometric sans typography
+   ========================================================= */
+#card {
+  --k: 1;
+  --n: 1;
+  width: 1600px;
+  height: 1000px;
+  font-family: var(--font-sans);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 52px 36px;
+  user-select: none;
+}
+#card [data-focus] { cursor: pointer; }
+
+/* Top Header Row (Brand Left + Orange/Soft-Blue Title Right, matching the flyer!) */
+.c-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex: none;
+  margin-bottom: 22px;
+}
+.c-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.c-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: #141E8C;
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 26px;
+  position: relative;
+  flex: none;
+}
+.c-logo::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 13px solid #E0631E;
+}
+.c-brand-name {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #141E8C;
+  line-height: 1.1;
+}
+.c-brand-sub {
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #E0631E;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.c-vub-tag {
+  display: inline-block;
+  background: #141E8C;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.c-top-right { text-align: right; }
+.c-kicker-main {
+  margin: 0;
+  font-size: 31px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: #E0631E;
+  line-height: 1.05;
+}
+.c-kicker-sub {
+  margin: 4px 0 0;
+  font-size: 21px;
+  font-weight: 500;
+  color: #5572B8;
+  line-height: 1.15;
+}
+
+/* Main Split Grid */
+.c-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 446px;
+  gap: 40px;
+  align-items: stretch;
+}
+#card[data-side="left"] .c-body {
+  grid-template-columns: 446px 1fr;
+}
+#card[data-side="left"] .c-photo-col { order: 1; }
+#card[data-side="left"] .c-info-col { order: 2; }
+#card[data-side="right"] .c-info-col { order: 1; }
+#card[data-side="right"] .c-photo-col { order: 2; }
+
+.c-info-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Signature Peach Pill Name Banner (Direct homage to the flyer's rounded peach pill!) */
+.c-peach-pill {
+  background: #F7D3B5;
+  border-radius: 30px;
+  padding: 22px 34px 24px;
+  flex: none;
+}
+.c-pill-role {
+  margin: 0;
+  font-size: calc(var(--k) * 23px);
+  font-weight: 700;
+  color: #D85B18;
+  line-height: 1.25;
+}
+.c-pill-name-row {
+  margin-top: 4px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.c-name {
+  margin: 0;
+  font-size: calc(var(--n) * 48px);
+  font-weight: 800;
+  letter-spacing: -.015em;
+  text-transform: uppercase;
+  color: #141E8C;
+  line-height: 1.05;
+}
+.c-nick {
+  font-size: calc(var(--k) * 24px);
+  font-style: italic;
+  font-weight: 600;
+  color: #3F57A6;
+}
+
+/* Research Spotlight Highlight Card */
+.c-research-wrap {
+  margin-top: 16px;
+  padding: 16px 24px 17px 22px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(213, 236, 253, 0.92) 0%, rgba(238, 247, 255, 0.94) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-left: 6px solid #E0631E;
+  box-shadow: 0 8px 20px rgba(20, 30, 140, 0.06);
+  flex: none;
+}
+.c-research-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: calc(var(--k) * 12.5px);
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #E0631E;
+  margin: 0 0 5px;
+}
+.c-research-tag svg { width: 16px; height: 16px; flex: none; }
+.c-research {
+  margin: 0;
+  font-size: calc(var(--k) * 23px);
+  line-height: 1.38;
+  color: #141E8C;
+  font-weight: 700;
+}
+
+/* Orange-Icon Meta Strip (Origin, Stay Period, Age — styled like the flyer's orange outline icons!) */
+.c-meta-icons {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  padding: 0 4px;
+  flex: none;
+}
+.c-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: calc(var(--k) * 18.5px);
+  font-weight: 700;
+  color: #141E8C;
+}
+.c-meta-chip svg {
+  width: 24px;
+  height: 24px;
+  color: #E0631E;
+  flex: none;
+}
+.c-meta-chip.stay {
+  background: rgba(247, 211, 181, 0.65);
+  padding: 5px 15px 5px 10px;
+  border-radius: 999px;
+}
+
+/* Two Distinct Frosted White Content Columns */
+.c-columns {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 18px;
+  flex: 1;
+  min-height: 0;
+}
+.c-panel {
+  border-radius: 22px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.c-panel--life {
+  border-top: 4px solid #F7D3B5 !important;
+}
+.c-panel--work {
+  border-top: 4px solid #B7D8F4 !important;
+}
+.c-col-head {
+  margin: 0 0 11px;
+  font-size: calc(var(--k) * 14px);
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.c-col-head svg { width: 17px; height: 17px; flex: none; }
+.c-col-head--work { color: #141E8C; }
+.c-col-head--life { color: #D85B18; }
+.c-item { margin-bottom: calc(var(--k) * 11px); }
+.c-item:last-child { margin-bottom: 0; }
+.c-item-lbl {
+  margin: 0 0 2px;
+  font-size: calc(var(--k) * 12.5px);
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: #5570AE;
+}
+.c-panel--life .c-item-lbl { color: #C2602C; }
+.c-item-val {
+  margin: 0;
+  font-size: calc(var(--k) * 18px);
+  line-height: 1.35;
+  font-weight: 500;
+  color: #162B66;
+}
+.c-fun-box {
+  margin-top: auto;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: #FFF4E9;
+  border: 1px solid #F7D3B5;
+}
+.c-fun-box .c-item-lbl { color: #D85B18; }
+.c-fun-box .c-item-val { color: #141E8C; font-weight: 600; }
+
+/* Portrait Column */
+.c-photo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+.c-photo-wrap {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 6px solid rgba(255, 255, 255, .92);
+  box-shadow: 0 18px 40px rgba(20, 30, 140, .13);
+  background: #D9EBF8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+.c-photo-wrap.has-photo { cursor: grab; }
+.c-photo-wrap.dragging { cursor: grabbing; }
+.c-photo-wrap img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  pointer-events: none;
+}
+.c-initials {
+  font-size: 136px;
+  font-weight: 800;
+  color: #141E8C;
+  opacity: .3;
+}
+.c-photo-foot {
+  border-radius: 18px;
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 700;
+  color: #141E8C;
+  flex: none;
+}
+.c-photo-foot span:last-child { color: #E0631E; font-weight: 700; }
+
+/* --- THEME 1: VUB SKY & PEACH (Exact Pijnwijzer Flyer Palette — DEFAULT!) --- */
+#card[data-theme="sky"] {
+  background:
+    radial-gradient(ellipse 68% 64% at 48% 45%, #FEF9F2 0%, rgba(254, 249, 242, .86) 46%, rgba(254, 249, 242, 0) 100%),
+    linear-gradient(135deg, #C7E4F8 0%, #E4F1FB 34%, #FBF4EB 58%, #CBE6F8 100%);
+}
+#card[data-theme="sky"] .c-panel {
+  background: rgba(255, 255, 255, .72);
+  border: 1.5px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 8px 24px rgba(20, 30, 140, .05);
+}
+#card[data-theme="sky"] .c-photo-foot {
+  background: rgba(255, 255, 255, .78);
+  border: 1.5px solid rgba(255, 255, 255, .95);
+}
+
+/* --- THEME 2: VUB ICE PAPER (Cooler Periwinkle Tint from Newsletter Pages 1 & 11) --- */
+#card[data-theme="ice"] {
+  background: linear-gradient(145deg, #EEF3FF 0%, #F8FAFF 52%, #E5ECFF 100%);
+  box-shadow: inset 0 0 0 2px #DAE3FF;
+}
+#card[data-theme="ice"] .c-peach-pill { background: #DAE3FF; }
+#card[data-theme="ice"] .c-pill-role { color: #D37142; }
+#card[data-theme="ice"] .c-panel {
+  background: rgba(255, 255, 255, .86);
+  border: 1.5px solid #DAE3FF;
+}
+#card[data-theme="ice"] .c-photo-foot {
+  background: #FFFFFF;
+  border: 1.5px solid #DAE3FF;
+}
+
+/* --- THEME 3: CRISP WHITE + PEACH PILL (Pure White Canvas for Seamless Canva Drop-in) --- */
+#card[data-theme="white"] {
+  background: #FFFFFF;
+  box-shadow: inset 0 0 0 2px #D6E6F6;
+}
+#card[data-theme="white"] .c-panel {
+  background: #F4F9FE;
+  border: 1.5px solid #DCEAF7;
+}
+#card[data-theme="white"] .c-photo-wrap {
+  border-color: #E3F0FB;
+  box-shadow: 0 14px 32px rgba(20, 30, 140, .09);
+}
+#card[data-theme="white"] .c-photo-foot {
+  background: #F4F9FE;
+  border: 1.5px solid #DCEAF7;
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">P</div>
+      <div class="brand-text">
+        <strong>Pain in Motion</strong>
+        <span>Newsletter Card Studio</span>
+      </div>
+    </div>
+
+    <div class="controls-center">
+      <div class="pill-group" role="group" aria-label="Card color style">
+        <button type="button" class="pill-btn theme-btn" data-theme="sky" aria-pressed="true">
+          <span class="swatch" style="background:linear-gradient(135deg,#C7E4F8 45%,#F7D3B5 55%)"></span>Sky &amp; Peach
+        </button>
+        <button type="button" class="pill-btn theme-btn" data-theme="ice" aria-pressed="false">
+          <span class="swatch" style="background:#DAE3FF"></span>VUB Ice
+        </button>
+        <button type="button" class="pill-btn theme-btn" data-theme="white" aria-pressed="false">
+          <span class="swatch" style="background:#FFFFFF"></span>Crisp White
+        </button>
+      </div>
+      <div class="pill-group" role="group" aria-label="Portrait side">
+        <button type="button" class="pill-btn side-btn" data-side="right" aria-pressed="true">Photo Right</button>
+        <button type="button" class="pill-btn side-btn" data-side="left" aria-pressed="false">Photo Left</button>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <span class="save-chip" id="save" data-state="idle"><span id="save-text">Ready</span></span>
+      <button type="button" class="btn" id="b-sample">Load sample</button>
+      <button type="button" class="btn btn-primary" id="b-png">Download PNG</button>
+      <button type="button" class="btn btn-accent" id="b-send" hidden>Send to team</button>
+    </div>
+  </header>
+
+  <div class="studio">
+    <aside class="sidebar" aria-label="Profile form">
+      <div class="sidebar-head">
+        <div class="seg-label">
+          <span>Profile template</span>
+          <span id="type-tag">New Member</span>
+        </div>
+        <div class="seg-control" role="radiogroup" aria-label="Profile type">
+          <input type="radio" name="type" id="ty-new_member" value="new_member" checked>
+          <label for="ty-new_member">New Member</label>
+          <input type="radio" name="type" id="ty-visitor" value="visitor">
+          <label for="ty-visitor">Research Visitor</label>
+          <input type="radio" name="type" id="ty-current" value="current">
+          <label for="ty-current">Current Member</label>
+        </div>
+        <div class="visitor-notice" id="visitor-notice" hidden>
+          <strong>Visitor questions active:</strong> <em>Position &amp; main institution</em>, <em>Period of your stay</em>, and <em>I was born in</em>.
+        </div>
+      </div>
+
+      <div class="step-bar">
+        <div class="step-tabs" role="tablist">
+          <button type="button" class="step-tab" data-step="0" aria-selected="true">1. Identity</button>
+          <button type="button" class="step-tab" data-step="1" aria-selected="false">2. Research</button>
+          <button type="button" class="step-tab" data-step="2" aria-selected="false">3. Personal</button>
+          <button type="button" class="step-tab" data-step="all" aria-selected="false">All</button>
+        </div>
+        <span class="progress-pill" id="prog">0/10</span>
+      </div>
+
+      <form id="form" class="sidebar-body" novalidate>
+        <div class="step-pane" data-pane="0">
+          <div class="field">
+            <span class="f-label">Portrait photo <span class="opt">JPG or PNG</span></span>
+            <input type="file" id="f-photo" accept="image/png,image/jpeg">
+            <div class="photo-drop" id="photo-drop">
+              <div class="thumb" id="thumb">EP</div>
+              <div class="photo-meta">
+                <label class="file-trigger" for="f-photo">Upload or drop photo</label>
+                <p>Drag directly on the card preview to frame.</p>
+              </div>
+            </div>
+            <div class="sliders" id="sliders" hidden>
+              <label>Zoom <input type="range" id="s-zoom" min="100" max="260" value="100"></label>
+              <label>Left / Right <input type="range" id="s-x" min="-50" max="50" value="0"></label>
+              <label>Up / Down <input type="range" id="s-y" min="-50" max="50" value="0"></label>
+            </div>
+            <p class="field-err" id="e-photo"></p>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="f-firstName">First name</label>
+              <input type="text" id="f-firstName" autocomplete="given-name" maxlength="32" placeholder="Elena">
+              <p class="field-err" id="e-firstName"></p>
+            </div>
+            <div class="field">
+              <label for="f-lastName">Last name</label>
+              <input type="text" id="f-lastName" autocomplete="family-name" maxlength="40" placeholder="Peeters">
+              <p class="field-err" id="e-lastName"></p>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="f-nick">Nickname <span class="opt">(optional)</span></label>
+              <input type="text" id="f-nick" maxlength="28" placeholder="Eli">
+            </div>
+            <div class="field">
+              <label for="f-age">Age <span class="opt">(optional)</span></label>
+              <input type="text" id="f-age" inputmode="numeric" maxlength="6" placeholder="27">
+            </div>
+          </div>
+
+          <div class="field" id="wrap-position">
+            <label for="f-position"><span id="l-position">Position in the PAIN group</span></label>
+            <input type="text" id="f-position" maxlength="100" placeholder="PhD student in the PAIN group">
+            <p class="field-err" id="e-position"></p>
+          </div>
+
+          <div class="field visitor-field" id="wrap-stay" hidden>
+            <label for="f-stayPeriod">Period of your stay in the PAIN research group</label>
+            <input type="text" id="f-stayPeriod" maxlength="60" placeholder="January – April 2027">
+            <p class="field-err" id="e-stayPeriod"></p>
+          </div>
+
+          <div class="field" id="wrap-since" hidden>
+            <label for="f-since">At Pain in Motion since</label>
+            <input type="text" id="f-since" maxlength="30" placeholder="2022">
+            <p class="field-err" id="e-since"></p>
+          </div>
+
+          <div class="field" id="wrap-origin">
+            <label for="f-origin"><span id="l-origin">I come from</span></label>
+            <input type="text" id="f-origin" maxlength="60" placeholder="Antwerp, Belgium">
+            <p class="field-err" id="e-origin"></p>
+          </div>
+        </div>
+
+        <div class="step-pane" data-pane="1" hidden>
+          <div class="field">
+            <label for="f-research">My research (project) in 1 sentence <span class="cnt" id="c-research">0/240</span></label>
+            <textarea id="f-research" maxlength="240" placeholder="Exploring how diet and exercise could help people manage chronic low back pain."></textarea>
+            <p class="field-err" id="e-research"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-supervisors">Supervisor(s) <span class="opt" id="opt-sup" hidden>(optional)</span></label>
+            <input type="text" id="f-supervisors" maxlength="240" placeholder="Prof. dr. Jo Nijs, Prof. dr. Kelly Ickmans">
+            <p class="field-err" id="e-supervisors"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-studied">I studied</label>
+            <input type="text" id="f-studied" maxlength="140" placeholder="Rehabilitation Sciences & Physiotherapy at VUB">
+            <p class="field-err" id="e-studied"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-expert">I consider myself an expert in</label>
+            <input type="text" id="f-expert" maxlength="160" placeholder="Pain neuroscience education & clinical communication">
+            <p class="field-err" id="e-expert"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-favAspect">The favorite aspect of my work/research is</label>
+            <input type="text" id="f-favAspect" maxlength="160" placeholder="Exploring how we can tackle chronic pain beyond medication">
+            <p class="field-err" id="e-favAspect"></p>
+          </div>
+        </div>
+
+        <div class="step-pane" data-pane="2" hidden>
+          <div class="field">
+            <label for="f-unwind">What helps me unwind from work is</label>
+            <input type="text" id="f-unwind" maxlength="140" placeholder="Playing board games with family and friends">
+            <p class="field-err" id="e-unwind"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-instagram">My favorite Instagram account to follow is <span class="opt">(optional)</span></label>
+            <input type="text" id="f-instagram" maxlength="80" placeholder="@paininmotion">
+          </div>
+
+          <div class="field">
+            <label for="f-funFact">A fun fact about me is <span class="opt">(optional)</span></label>
+            <input type="text" id="f-funFact" maxlength="160" placeholder="Once cycled from Brussels to Amsterdam in a single rainy day">
+          </div>
+        </div>
+      </form>
+
+      <div class="sidebar-foot">
+        <div class="step-nav">
+          <button type="button" class="btn" id="b-prev" disabled>← Back</button>
+          <span class="status-line" id="status" role="status"></span>
+          <button type="button" class="btn btn-primary" id="b-next">Next: Research →</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="stage" id="stage" aria-label="Live card artboard">
+      <div class="artboard-wrap" id="artboard-wrap">
+        <div class="card-frame" id="frame">
+          <div id="card" data-theme="sky" data-side="right" role="img" aria-label="Newsletter profile card preview">
+            <!-- Header matching Pijnwijzer / VUB Flyer -->
+            <div class="c-top">
+              <div class="c-brand">
+                <div class="c-logo">P</div>
+                <div>
+                  <div class="c-brand-name">Pain in Motion</div>
+                  <div class="c-brand-sub">Research Group <span class="c-vub-tag">VUB</span></div>
+                </div>
+              </div>
+              <div class="c-top-right">
+                <p class="c-kicker-main" id="k-kicker-main">NEW PAIN MEMBER</p>
+                <p class="c-kicker-sub" id="k-kicker-sub">Monthly Newsletter Spotlight</p>
+              </div>
+            </div>
+
+            <!-- Main Content Split -->
+            <div class="c-body">
+              <div class="c-info-col" id="k-info">
+                <div class="c-peach-pill" data-focus="f-firstName" data-step="0">
+                  <p class="c-pill-role" id="k-role">Position in the PAIN group</p>
+                  <div class="c-pill-name-row">
+                    <h1 class="c-name" id="k-name">YOUR NAME</h1>
+                    <span class="c-nick" id="k-nick"></span>
+                  </div>
+                </div>
+
+                <div class="c-research-wrap" data-focus="f-research" data-step="1">
+                  <p class="c-research-tag">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12Z"/></svg>
+                    <span>My Research in 1 Sentence</span>
+                  </p>
+                  <p class="c-research" id="k-quote">Your research (project) in one sentence appears here.</p>
+                </div>
+
+                <div class="c-meta-icons" id="k-meta-icons" data-focus="f-origin" data-step="0"></div>
+
+                <div class="c-columns">
+                  <div class="c-panel c-panel--work" data-focus="f-supervisors" data-step="1">
+                    <p class="c-col-head c-col-head--work">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>
+                      <span>Academic Path</span>
+                    </p>
+                    <div id="k-col-work"></div>
+                  </div>
+                  <div class="c-panel c-panel--life" data-focus="f-unwind" data-step="2">
+                    <p class="c-col-head c-col-head--life">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                      <span>Off the Clock</span>
+                    </p>
+                    <div id="k-col-life" style="display:flex;flex-direction:column;flex:1"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="c-photo-col">
+                <div class="c-photo-wrap" id="k-photo">
+                  <span class="c-initials" id="k-ini">EP</span>
+                </div>
+                <div class="c-photo-foot">
+                  <span id="k-foot-left">paininmotion.be</span>
+                  <span id="k-foot-right">Age 27</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="artboard-dock">
+        <span>1600 × 1000 px PNG · Sky &amp; Peach VUB palette · Click card text to edit · Drag photo to frame</span>
+        <div class="dock-links">
+          <button type="button" class="link-btn" id="b-json">Export .json</button>
+          <button type="button" class="link-btn" id="b-load">Open .json</button>
+          <input type="file" id="f-load" accept="application/json,.json" hidden>
+          <span id="email-hint">Send PNG to <a href="mailto:ishtiaq.ahmed@vub.be" style="color:var(--vub-indigo);font-weight:600">ishtiaq.ahmed@vub.be</a></span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script>
+(() => {
+  /* Connected to your Pain in Motion Cloudflare Worker relay */
+  const RELAY_URL = 'https://pim-newsletter.ixhtiaq8.workers.dev';
+  const TEAM_EMAIL = 'ishtiaq.ahmed@vub.be';
+
+  const PIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+  const CAL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>';
+  const USER_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>';
+
+  const TYPES = {
+    new_member: {
+      tag: 'NEW PAIN MEMBER',
+      sub: 'Welcome to the PAIN Research Group',
+      short: 'New Member',
+      posLabel: 'Position in the PAIN group',
+      posPh: 'PhD student in the PAIN group',
+      origLabel: 'I come from',
+      origPrefix: 'From',
+      origPh: 'Antwerp, Belgium',
+      showStay: false,
+      showSince: false,
+      supReq: true,
+    },
+    visitor: {
+      tag: 'RESEARCH VISITOR',
+      sub: 'Visiting Researcher at Pain in Motion',
+      short: 'Research Visitor',
+      posLabel: 'Position and main institution',
+      posPh: 'Postdoctoral Fellow · University of Valencia',
+      origLabel: 'I was born in',
+      origPrefix: 'Born in',
+      origPh: 'Valencia, Spain',
+      showStay: true,
+      showSince: false,
+      supReq: true,
+    },
+    current: {
+      tag: 'MEET A PAIN MEMBER',
+      sub: 'Monthly Newsletter Spotlight',
+      short: 'Current Member',
+      posLabel: 'Position in the PAIN group',
+      posPh: 'Postdoctoral researcher',
+      origLabel: 'I come from',
+      origPrefix: 'From',
+      origPh: 'Ghent, Belgium',
+      showStay: false,
+      showSince: true,
+      supReq: false,
+    },
+  };
+
+  const SAMPLES = {
+    new_member: {
+      firstName: 'Elena',
+      lastName: 'Peeters',
+      nick: 'Eli',
+      age: '27',
+      position: 'PhD Researcher in the PAIN group',
+      origin: 'Antwerp, Belgium',
+      stayPeriod: '',
+      since: '',
+      research: 'Exploring how tailored diet, sleep, and movement coaching helps adults manage chronic low back pain.',
+      supervisors: 'Prof. dr. Jo Nijs, Prof. dr. Anneleen Malfliet & Prof. dr. Eva Huysmans',
+      studied: 'MSc Rehabilitation Sciences & Physiotherapy, VUB',
+      expert: 'Pain neuroscience education & clinical communication',
+      favAspect: 'Exploring how we can tackle chronic pain beyond medication.',
+      unwind: 'Trail running in the Sonian Forest and playing board games',
+      instagram: '@paininmotion',
+      funFact: 'Once cycled from Brussels to Amsterdam in a single rainy day.',
+    },
+    visitor: {
+      firstName: 'Mateo',
+      lastName: 'Rivas',
+      nick: 'Mat',
+      age: '31',
+      position: 'Postdoctoral Fellow · University of Valencia',
+      origin: 'Valencia, Spain',
+      stayPeriod: 'January – April 2027',
+      since: '',
+      research: 'Investigating sensory-motor biomarkers that predict recovery trajectories after multimodal pain rehabilitation.',
+      supervisors: 'Prof. dr. Jo Nijs & Dr. Enrique Lluch',
+      studied: 'PhD in Clinical Neuroscience & Physiotherapy',
+      expert: 'Quantitative sensory testing & digital pain phenotyping',
+      favAspect: 'Collaborating across countries and exchanging clinical perspectives.',
+      unwind: 'Acoustic guitar, specialty coffee & coastal hikes',
+      instagram: '@neuroscience_news',
+      funFact: 'Cooks wood-fired Valencian paella for twenty people at a time.',
+    },
+    current: {
+      firstName: 'Nadia',
+      lastName: 'El-Mansouri',
+      nick: '',
+      age: '30',
+      position: 'Postdoctoral Researcher in the PAIN group',
+      origin: 'Ghent, Belgium',
+      stayPeriod: '',
+      since: '2022',
+      research: 'Developing digital behavioral interventions that sustain physical activity in persistent musculoskeletal pain.',
+      supervisors: 'Prof. dr. Jo Nijs',
+      studied: 'PhD Biomedical Sciences, Ghent University',
+      expert: 'Digital health interventions & behavior change',
+      favAspect: 'Mentoring master students through their first publication.',
+      unwind: 'Bouldering and Sunday cinema marathons',
+      instagram: '@science_illustrated',
+      funFact: 'Speaks four languages and still mixes up left and right.',
+    },
+  };
+
+  const FIELDS = [
+    'firstName', 'lastName', 'nick', 'age', 'position', 'stayPeriod',
+    'since', 'origin', 'research', 'supervisors', 'studied',
+    'expert', 'favAspect', 'unwind', 'instagram', 'funFact',
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) =>
+    String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const accessCode = new URLSearchParams(location.search).get('code') || '';
+  const submissionId = loadOrCreateId();
+  let theme = 'sky';
+  let photoSide = 'right';
+  let step = '0';
+  let photo = { src: '', zoom: 100, x: 0, y: 0, w: 0, h: 0 };
+  let state = {};
+
+  function loadOrCreateId() {
+    try { const v = localStorage.getItem('pim-studio-id'); if (v && /^[a-z0-9]{12,32}$/.test(v)) return v; } catch (_) {}
+    const v = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => (b % 36).toString(36)).join('');
+    try { localStorage.setItem('pim-studio-id', v); } catch (_) {}
+    return v;
+  }
+
+  function currentType() {
+    return document.querySelector('input[name="type"]:checked')?.value || 'new_member';
+  }
+
+  function setStep(nextStep) {
+    step = String(nextStep);
+    document.querySelectorAll('.step-tab').forEach((btn) => {
+      btn.setAttribute('aria-selected', String(btn.dataset.step === step));
+    });
+    document.querySelectorAll('.step-pane').forEach((pane) => {
+      pane.hidden = step !== 'all' && pane.dataset.pane !== step;
+    });
+    const prev = $('b-prev');
+    const next = $('b-next');
+    if (step === 'all') { prev.hidden = true; next.hidden = true; }
+    else {
+      prev.hidden = false; next.hidden = false;
+      prev.disabled = step === '0';
+      next.textContent = step === '0' ? 'Next: Research →' : step === '1' ? 'Next: Personal →' : 'Download PNG ↓';
+    }
+  }
+
+  function syncTypeUI() {
+    const t = currentType();
+    const cfg = TYPES[t];
+    $('type-tag').textContent = cfg.short;
+    $('visitor-notice').hidden = t !== 'visitor';
+    $('l-position').textContent = cfg.posLabel;
+    $('f-position').placeholder = cfg.posPh;
+    $('l-origin').textContent = cfg.origLabel;
+    $('f-origin').placeholder = cfg.origPh;
+    $('wrap-stay').hidden = !cfg.showStay;
+    $('wrap-since').hidden = !cfg.showSince;
+    $('opt-sup').hidden = cfg.supReq;
+    $('wrap-position').classList.toggle('visitor-field', t === 'visitor');
+    $('wrap-origin').classList.toggle('visitor-field', t === 'visitor');
+  }
+
+  function readForm() {
+    FIELDS.forEach((k) => { state[k] = ($('f-' + k)?.value || '').trim(); });
+    state.type = currentType();
+    state.theme = theme;
+    state.photoSide = photoSide;
+    state.name = [state.firstName, state.lastName].filter(Boolean).join(' ');
+    state.photoZoom = photo.zoom;
+    state.photoX = photo.x;
+    state.photoY = photo.y;
+  }
+
+  function updateProgress() {
+    const cfg = TYPES[state.type];
+    const req = ['firstName', 'lastName', 'position', 'origin', 'research', 'studied', 'expert', 'favAspect', 'unwind'];
+    if (cfg.supReq) req.push('supervisors');
+    if (cfg.showStay) req.push('stayPeriod');
+    if (cfg.showSince) req.push('since');
+    const done = req.filter((k) => Boolean(state[k])).length + (photo.src ? 1 : 0);
+    $('prog').textContent = `${done}/${req.length + 1}`;
+  }
+
+  function renderCard() {
+    readForm();
+    const cfg = TYPES[state.type];
+    const card = $('card');
+    card.dataset.theme = theme;
+    card.dataset.side = photoSide;
+
+    $('k-kicker-main').textContent = cfg.tag;
+    $('k-kicker-sub').textContent = cfg.showStay && state.stayPeriod
+      ? `Visiting · ${state.stayPeriod}`
+      : state.firstName
+      ? `Meet ${state.firstName}${state.origin ? ' · ' + state.origin : ''}`
+      : cfg.sub;
+    $('k-role').textContent = state.position || cfg.posLabel;
+    $('k-name').textContent = state.name || 'Your Name';
+    $('k-nick').textContent = state.nick ? `“${state.nick}”` : '';
+    $('k-nick').hidden = !state.nick;
+    $('k-quote').textContent = state.research || 'Your research (project) in one sentence appears here.';
+
+    const chips = [];
+    if (state.origin) chips.push(`<span class="c-meta-chip">${PIN_SVG}<span>${esc(cfg.origPrefix)} ${esc(state.origin)}</span></span>`);
+    if (cfg.showStay && state.stayPeriod) chips.push(`<span class="c-meta-chip stay">${CAL_SVG}<span>${esc(state.stayPeriod)}</span></span>`);
+    if (cfg.showSince && state.since) chips.push(`<span class="c-meta-chip stay">${CAL_SVG}<span>At PAIN since ${esc(state.since)}</span></span>`);
+    if (state.age) chips.push(`<span class="c-meta-chip">${USER_SVG}<span>Age ${esc(state.age)}</span></span>`);
+    $('k-meta-icons').innerHTML = chips.join('');
+    $('k-meta-icons').hidden = !chips.length;
+
+    $('k-foot-left').textContent = 'paininmotion.be';
+    $('k-foot-right').textContent = cfg.showStay && state.stayPeriod ? state.stayPeriod : (state.origin || 'VUB Brussels');
+
+    const workRows = [
+      ['Supervisor(s)', state.supervisors],
+      ['Studied', state.studied],
+      ['Expert in', state.expert],
+      ['Favorite aspect of work', state.favAspect],
+    ].filter(([, v]) => Boolean(v));
+    if (!workRows.length) {
+      workRows.push(
+        ['Supervisor(s)', 'Prof. Name'],
+        ['Studied', 'Degree & university'],
+        ['Expert in', 'Your area of expertise'],
+        ['Favorite aspect of work', 'What inspires your work']
+      );
+    }
+    $('k-col-work').innerHTML = workRows
+      .map(([l, v]) => `<div class="c-item"><p class="c-item-lbl">${esc(l)}</p><p class="c-item-val">${esc(v)}</p></div>`)
+      .join('');
+
+    const lifeRows = [
+      ['Helps me unwind', state.unwind, false],
+      ['Favorite Instagram', state.instagram, false],
+      ['Fun fact', state.funFact, true],
+    ].filter(([, v]) => Boolean(v));
+    if (!lifeRows.length) {
+      lifeRows.push(
+        ['Helps me unwind', 'How you recharge after work', false],
+        ['Favorite Instagram', '@handle', false],
+        ['Fun fact', 'Something fun colleagues would love to know', true]
+      );
+    }
+    $('k-col-life').innerHTML = lifeRows
+      .map(([l, v, isFun]) => `<div class="${isFun ? 'c-fun-box' : 'c-item'}"><p class="c-item-lbl">${esc(l)}</p><p class="c-item-val">${esc(v)}</p></div>`)
+      .join('');
+
+    $('c-research').textContent = `${state.research.length}/240`;
+    updateProgress();
+    drawPhoto();
+    autofit();
+    saveLocal();
+  }
+
+  function drawPhoto() {
+    const box = $('k-photo');
+    const old = box.querySelector('img');
+    if (old) old.remove();
+    const ini = (((state.firstName || '')[0] || '') + ((state.lastName || '')[0] || '')).toUpperCase() || 'PM';
+    $('k-ini').textContent = ini;
+    $('k-ini').hidden = Boolean(photo.src);
+    box.classList.toggle('has-photo', Boolean(photo.src));
+
+    const thumb = $('thumb');
+    if (!photo.src) {
+      thumb.style.backgroundImage = '';
+      thumb.textContent = ini;
+      return;
+    }
+    thumb.textContent = '';
+    thumb.style.backgroundImage = `url(${photo.src})`;
+
+    const W = box.clientWidth || 434;
+    const H = box.clientHeight || 740;
+    const sc = Math.max(W / photo.w, H / photo.h) * (photo.zoom / 100);
+    const w = photo.w * sc;
+    const h = photo.h * sc;
+    const mx = Math.max(0, (w - W) / 2);
+    const my = Math.max(0, (h - H) / 2);
+
+    const img = new Image();
+    img.src = photo.src;
+    img.alt = '';
+    img.style.width = `${w}px`;
+    img.style.height = `${h}px`;
+    img.style.transform = `translate(calc(-50% + ${(-photo.x / 50) * mx}px), calc(-50% + ${(-photo.y / 50) * my}px))`;
+    box.insertBefore(img, box.firstChild);
+  }
+
+  function autofit() {
+    const card = $('card');
+    const nameEl = $('k-name');
+    const infoEl = $('k-info');
+    let n = 1;
+    card.style.setProperty('--n', '1');
+    while (n > 0.62 && (nameEl.scrollWidth > nameEl.clientWidth + 2 || nameEl.offsetHeight > 78)) {
+      n -= 0.04;
+      card.style.setProperty('--n', n.toFixed(2));
+    }
+    let k = 1;
+    card.style.setProperty('--k', '1');
+    while (k > 0.64 && infoEl.scrollHeight > infoEl.clientHeight + 2) {
+      k -= 0.03;
+      card.style.setProperty('--k', k.toFixed(2));
+    }
+  }
+
+  function scaleArtboard() {
+    const stage = $('stage');
+    const wrap = $('artboard-wrap');
+    if (window.innerWidth >= 1120) {
+      const availW = Math.max(320, stage.clientWidth - 60);
+      const availH = Math.max(240, stage.clientHeight - 90);
+      wrap.style.width = Math.min(availW, availH * 1.6, 980) + 'px';
+    } else {
+      wrap.style.width = '100%';
+    }
+    $('card').style.transform = `scale(${$('frame').clientWidth / 1600})`;
+  }
+
+  $('card').addEventListener('click', (e) => {
+    const target = e.target.closest('[data-focus]');
+    if (!target) return;
+    if (step !== 'all') setStep(target.dataset.step);
+    const input = $(target.dataset.focus);
+    if (input) {
+      input.focus();
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  let drag = null;
+  $('k-photo').addEventListener('pointerdown', (e) => {
+    if (!photo.src) return;
+    drag = { sx: e.clientX, sy: e.clientY, ox: photo.x, oy: photo.y };
+    $('k-photo').classList.add('dragging');
+    $('k-photo').setPointerCapture(e.pointerId);
+  });
+  $('k-photo').addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const sc = $('frame').clientWidth / 1600 || 0.45;
+    photo.x = Math.max(-50, Math.min(50, Math.round(drag.ox - ((e.clientX - drag.sx) / sc) * 0.22)));
+    photo.y = Math.max(-50, Math.min(50, Math.round(drag.oy - ((e.clientY - drag.sy) / sc) * 0.22)));
+    $('s-x').value = photo.x; $('s-y').value = photo.y;
+    drawPhoto();
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    drag = null;
+    $('k-photo').classList.remove('dragging');
+    saveLocal();
+    queueDraft();
+  };
+  $('k-photo').addEventListener('pointerup', endDrag);
+  $('k-photo').addEventListener('pointercancel', endDrag);
+
+  function handleImageFile(file) {
+    if (!file || !/^image\/(png|jpeg)$/.test(file.type)) {
+      $('e-photo').textContent = 'Please choose a JPG or PNG photo.';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const k = Math.min(1, 1600 / Math.max(im.width, im.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(im.width * k);
+        c.height = Math.round(im.height * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        photo = { src: c.toDataURL('image/jpeg', 0.9), zoom: 100, x: 0, y: 0, w: c.width, h: c.height };
+        $('s-zoom').value = 100; $('s-x').value = 0; $('s-y').value = 0;
+        $('sliders').hidden = false;
+        $('e-photo').textContent = '';
+        renderCard();
+        queueDraft();
+      };
+      im.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+  $('f-photo').addEventListener('change', (e) => handleImageFile(e.target.files?.[0]));
+  const drop = $('photo-drop');
+  drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('dragover'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+  drop.addEventListener('drop', (e) => {
+    e.preventDefault();
+    drop.classList.remove('dragover');
+    handleImageFile(e.dataTransfer.files?.[0]);
+  });
+
+  [['s-zoom', 'zoom'], ['s-x', 'x'], ['s-y', 'y']].forEach(([sid, k]) => {
+    $(sid).addEventListener('input', (e) => {
+      photo[k] = Number(e.target.value);
+      drawPhoto();
+      saveLocal();
+      queueDraft();
+    });
+  });
+
+  function setStatus(msg, tone) {
+    $('status').textContent = msg;
+    if (tone) $('status').dataset.tone = tone;
+    else delete $('status').dataset.tone;
+  }
+  function validate() {
+    readForm();
+    const cfg = TYPES[state.type];
+    const req = [
+      ['firstName', '0', 'Add first name'],
+      ['lastName', '0', 'Add last name'],
+      ['position', '0', `Fill in ${cfg.posLabel.toLowerCase()}`],
+      ['origin', '0', `Fill in "${cfg.origLabel}"`],
+      ['research', '1', 'Add 1-sentence research'],
+      ['studied', '1', 'Add what you studied'],
+      ['expert', '1', 'Add your expertise'],
+      ['favAspect', '1', 'Add favorite aspect of work'],
+      ['unwind', '2', 'Add what helps you unwind'],
+    ];
+    if (cfg.supReq) req.push(['supervisors', '1', 'Add supervisor(s)']);
+    if (cfg.showStay) req.push(['stayPeriod', '0', 'Add period of stay']);
+    if (cfg.showSince) req.push(['since', '0', 'Add year joined']);
+
+    document.querySelectorAll('.field[data-invalid]').forEach((f) => {
+      f.removeAttribute('data-invalid');
+      const er = f.querySelector('.field-err');
+      if (er) er.textContent = '';
+    });
+
+    let first = null;
+    let missing = 0;
+    req.forEach(([k, pane, msg]) => {
+      if (!state[k]) {
+        const el = $('f-' + k);
+        el.closest('.field').setAttribute('data-invalid', '');
+        $('e-' + k).textContent = msg + '.';
+        if (!first) first = { el, pane };
+        missing++;
+      }
+    });
+    if (!photo.src) {
+      $('e-photo').textContent = 'Upload a portrait photo.';
+      if (!first) first = { el: $('f-photo'), pane: '0' };
+      missing++;
+    } else $('e-photo').textContent = '';
+
+    if (missing) {
+      if (step !== 'all') setStep(first.pane);
+      first.el.focus();
+      setStatus(`${missing} required ${missing === 1 ? 'field' : 'fields'} left`, 'bad');
+      return false;
+    }
+    setStatus('', '');
+    return true;
+  }
+
+  async function renderPng() {
+    const card = $('card');
+    const prev = card.style.transform;
+    card.style.transform = 'none';
+    try {
+      if (document.fonts) await document.fonts.ready;
+      return await htmlToImage.toPng(card, { width: 1600, height: 1000, pixelRatio: 1, cacheBust: true });
+    } finally {
+      card.style.transform = prev;
+    }
+  }
+  function triggerDl(href, filename) {
+    const a = document.createElement('a');
+    a.href = href; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  const baseFilename = () => 'PiM_Card_' + (state.name || 'profile').replace(/[^\p{L}\p{N}]+/gu, '_');
+
+  async function doDownloadPng() {
+    if (!validate()) return;
+    const btn = $('b-png');
+    btn.setAttribute('aria-busy', 'true');
+    try {
+      triggerDl(await renderPng(), baseFilename() + '.png');
+      setStatus('PNG downloaded!', 'ok');
+    } catch (_) {
+      setStatus('Export failed — try Chrome or Edge.', 'bad');
+    } finally {
+      btn.setAttribute('aria-busy', 'false');
+    }
+  }
+
+  function setSaveChip(s, t) { $('save').dataset.state = s; $('save-text').textContent = t; }
+  function saveLocal() {
+    try { localStorage.setItem('pim-studio-v6', JSON.stringify({ ...state, photo })); } catch (_) {}
+  }
+  function restoreLocal() {
+    try { const raw = localStorage.getItem('pim-studio-v6'); return raw ? JSON.parse(raw) : null; } catch (_) { return null; }
+  }
+  async function postRelay(path, body) {
+    const r = await fetch(RELAY_URL.replace(/\/$/, '') + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(accessCode ? { 'X-Access-Code': accessCode } : {}) },
+      body: JSON.stringify(body),
+    });
+    let j = {}; try { j = await r.json(); } catch (_) {}
+    if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+    return j;
+  }
+  let draftTimer = null;
+  let lastDraftJson = '';
+  function queueDraft() {
+    if (!RELAY_URL) { setSaveChip('saved', 'Saved locally'); return; }
+    clearTimeout(draftTimer);
+    setSaveChip('idle', 'Unsaved...');
+    draftTimer = setTimeout(async () => {
+      readForm();
+      if (!state.name) return;
+      const serialized = JSON.stringify(state);
+      if (serialized === lastDraftJson) { setSaveChip('saved', 'Draft saved'); return; }
+      setSaveChip('saving', 'Saving...');
+      try {
+        await postRelay('/draft', { id: submissionId, answers: state });
+        lastDraftJson = serialized;
+        setSaveChip('saved', 'Draft saved');
+      } catch (_) { setSaveChip('error', 'Saved locally'); }
+    }, 4500);
+  }
+
+  document.querySelectorAll('.theme-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      theme = btn.dataset.theme;
+      document.querySelectorAll('.theme-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      renderCard();
+      queueDraft();
+    });
+  });
+
+  document.querySelectorAll('.side-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      photoSide = btn.dataset.side;
+      document.querySelectorAll('.side-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      renderCard();
+      queueDraft();
+    });
+  });
+
+  document.querySelectorAll('.step-tab').forEach((btn) => btn.addEventListener('click', () => setStep(btn.dataset.step)));
+  $('b-prev').addEventListener('click', () => setStep(Math.max(0, Number(step) - 1)));
+  $('b-next').addEventListener('click', () => {
+    if (step === '0') setStep('1');
+    else if (step === '1') setStep('2');
+    else doDownloadPng();
+  });
+
+  document.querySelectorAll('input[name="type"]').forEach((r) => {
+    r.addEventListener('change', () => { syncTypeUI(); renderCard(); queueDraft(); });
+  });
+
+  FIELDS.forEach((k) => {
+    $('f-' + k).addEventListener('input', (e) => {
+      const f = e.target.closest('.field');
+      if (f?.hasAttribute('data-invalid')) {
+        f.removeAttribute('data-invalid');
+        const er = f.querySelector('.field-err'); if (er) er.textContent = '';
+      }
+      renderCard();
+      queueDraft();
+    });
+  });
+
+  $('b-png').addEventListener('click', doDownloadPng);
+
+  $('b-send').addEventListener('click', async () => {
+    if (!validate() || !RELAY_URL) return;
+    const btn = $('b-send'); btn.setAttribute('aria-busy', 'true');
+    setStatus('Sending...', '');
+    try {
+      await postRelay('/submit', { id: submissionId, answers: state, card: await renderPng(), photo: photo.src });
+      setStatus('Sent to newsletter team!', 'ok');
+      setSaveChip('saved', 'Sent');
+    } catch (err) {
+      const detail = err?.message ? ` (${err.message})` : '';
+      setStatus(`Send failed${detail} — download PNG & email ${TEAM_EMAIL}.`, 'bad');
+    } finally { btn.setAttribute('aria-busy', 'false'); }
+  });
+
+  $('b-json').addEventListener('click', () => {
+    readForm();
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    triggerDl(url, baseFilename() + '.json');
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setStatus('JSON exported.', 'ok');
+  });
+
+  $('b-load').addEventListener('click', () => $('f-load').click());
+  $('f-load').addEventListener('change', (e) => {
+    const file = e.target.files?.[0]; if (!file) return;
+    file.text().then((t) => {
+      try { applyData(JSON.parse(t)); setStatus('Answers loaded.', 'ok'); }
+      catch (_) { setStatus('Invalid JSON file.', 'bad'); }
+    });
+  });
+
+  function applyData(d) {
+    if (d.type && $('ty-' + d.type)) $('ty-' + d.type).checked = true;
+    if (d.theme && ['sky', 'ice', 'white'].includes(d.theme)) {
+      theme = d.theme;
+      document.querySelectorAll('.theme-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === theme)));
+    }
+    if (d.photoSide && ['left', 'right'].includes(d.photoSide)) {
+      photoSide = d.photoSide;
+      document.querySelectorAll('.side-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.side === photoSide)));
+    }
+    syncTypeUI();
+    FIELDS.forEach((k) => { if ($('f-' + k) && d[k] !== undefined) $('f-' + k).value = d[k]; });
+    if (d.photo?.src) {
+      photo = d.photo;
+      $('sliders').hidden = false;
+      $('s-zoom').value = photo.zoom ?? 100;
+      $('s-x').value = photo.x ?? 0;
+      $('s-y').value = photo.y ?? 0;
+    }
+    renderCard();
+  }
+
+  $('b-sample').addEventListener('click', () => {
+    applyData({ type: currentType(), ...SAMPLES[currentType()] });
+    setStatus('Sample loaded.', 'ok');
+  });
+
+  if (RELAY_URL) {
+    $('b-send').hidden = false;
+    $('email-hint').textContent = 'Saves directly to the Pain in Motion team archive';
+  }
+
+  window.addEventListener('resize', scaleArtboard);
+  if (window.ResizeObserver) new ResizeObserver(scaleArtboard).observe($('stage'));
+
+  const saved = restoreLocal();
+  if (saved) applyData(saved);
+  else { syncTypeUI(); renderCard(); }
+  setStep('0');
+  scaleArtboard();
+  if (document.fonts) document.fonts.ready.then(renderCard);
+})();
+</script>
+</body>
+</html>
